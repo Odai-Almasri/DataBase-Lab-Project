@@ -80,7 +80,7 @@ public class Enroll {
      PreparedStatement ps;
      
         try {
-            ps=con.prepareStatement("select COURSES.CNAME ,COURSES.HOURS from TAKES,STUDENTS,COURSES where COURSES.CID=TAKES.CID and STUDENTS.SID=?");
+            ps=con.prepareStatement("select COURSES.CNAME ,COURSES.HOURS from TAKES,STUDENTS,COURSES where COURSES.CID=TAKES.CID and STUDENTS.SID=TAKES.SID and STUDENTS.SID=?");
             ps.setInt(1,sid);
             ResultSet rs = ps.executeQuery();
             DefaultTableModel model = (DefaultTableModel)table.getModel();
